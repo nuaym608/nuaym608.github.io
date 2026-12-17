@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MIMOO — Um mimo a cada mordida</title>
+  <meta name="description" content="Doces e salgados caseiros em Moçambique: donuts, pãezinhos recheados, folhados e rosquinhas de coco.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fffaf8;--card:#fff;--rose:#f7c9d2;--rose-soft:#fdebee;--brown:#5a3425;--brown2:#7b4b38;--cream:#f6e9dc;--text:#4a2d22;--muted:#8a6c60;--line:#f0dcd8;--wa:#25a65b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.55}
+    h1,h2,h3{font-family:"Dancing Script",cursive;color:var(--brown);margin:0}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:auto;padding:0 20px}
+    nav{height:66px;position:sticky;top:0;z-index:20;background:rgba(255,250,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+    nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:"Dancing Script",cursive;font-size:36px;font-weight:700;color:var(--brown);text-decoration:none}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:700;text-decoration:none;color:var(--brown2)}
+    .hero{background:linear-gradient(180deg,var(--rose-soft),var(--bg));padding:48px 0 54px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+    .logo{width:min(420px,100%);aspect-ratio:1.7;border-radius:26px;background:var(--rose-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #fff;box-shadow:0 16px 35px rgba(90,52,37,.12)}
+    .logo strong{font-family:"Dancing Script",cursive;font-size:82px;line-height:.9;color:var(--brown)}
+    .logo span{font-size:18px;font-weight:700;color:var(--brown2);margin-top:16px}
+    .hero h1{font-size:58px;line-height:1.05;margin:22px 0 10px}
+    .hero p{font-size:19px;color:var(--muted);margin:0 0 24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--brown);color:#fff;text-decoration:none;font-weight:700;font-family:Nunito,sans-serif;cursor:pointer}
+    .btn.rose{background:var(--rose);color:var(--brown)}
+    .btn.wa{background:var(--wa);color:#fff}
+    .btn.small{padding:8px 14px;font-size:14px}
+    .mascot{min-height:330px;border-radius:30px;border:7px solid #fff;background:linear-gradient(145deg,#f8d9df,#f5e8d8);box-shadow:0 16px 35px rgba(90,52,37,.15);display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .mascot .face{font-size:130px;line-height:1}
+    .mascot .tray{font-size:62px;letter-spacing:-10px;margin-top:-12px}
+    section{padding:58px 0}
+    section.alt{background:var(--rose-soft)}
+    .heading{text-align:center;margin-bottom:28px}
+    .heading h2{font-size:46px}
+    .heading p{color:var(--muted);margin:4px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 24px rgba(90,52,37,.06);display:flex;flex-direction:column}
+    .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+    .card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+    .card h3{font-size:28px}
+    .card p{color:var(--muted);font-size:14px;margin:5px 0 12px}
+    .prices{margin:0 0 12px;padding:0;list-style:none}
+    .prices li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-size:14px}
+    .prices b{color:var(--brown2)}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+    .tags span{background:var(--cream);border-radius:999px;padding:4px 9px;font-size:12px}
+    .actions{display:flex;gap:8px;margin-top:auto}
+    .info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .info-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+    .info-card h3{font-size:28px;margin-bottom:6px}
+    .info-card p{margin:0;color:var(--muted)}
+    form{max-width:760px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px;color:var(--brown2)}
+    input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:400 15px Nunito,sans-serif}
+    textarea{resize:vertical}
+    .full{grid-column:1/-1}
+    .checkboxes{display:flex;flex-wrap:wrap;gap:8px}
+    .checkboxes label{flex-direction:row;align-items:center;background:var(--cream);border-radius:999px;padding:6px 10px;font-weight:600}
+    .checkboxes input{width:auto}
+    .total{background:var(--rose-soft);border-radius:12px;padding:10px 14px;font-weight:700}
+    footer{background:var(--brown);color:#fdebee;text-align:center;padding:32px 20px}
+    footer b{font-family:"Dancing Script",cursive;font-size:34px}
+    .fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.mascot{min-height:260px}.grid{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr}.hero h1{font-size:46px}}
+    @media(max-width:560px){nav ul li:not(:last-child){display:none}.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:32px}.logo strong{font-size:65px}.hero{padding-top:30px}.hero h1{font-size:40px}.actions{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <nav><div class="wrap"><a class="brand" href="#">Mimoo</a><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#entregas">Entregas</a></li><li><a href="#encomenda">Encomendar</a></li></ul></div></nav>
+  <header class="hero"><div class="wrap hero-grid">
+    <div><div class="logo"><strong>MIMOO</strong><span>Um mimo a cada mordida</span></div><h1>Um mimo a cada mordida.</h1><p>Doces e salgados caseiros, feitos com carinho e entregues com um sorriso.</p><a class="btn" href="#encomenda">Fazer encomenda</a> <a class="btn rose" href="#catalogo">Ver catálogo</a></div>
+    <div class="mascot" aria-label="Ilustração da confeiteira MIMOO"><div class="face">👩🏽‍🍳</div><div class="tray">🍩🥐🥯</div></div>
+  </div></header>
+
+  <main>
+    <section id="catalogo"><div class="wrap"><div class="heading"><h2>Catálogo e preços</h2><p>Escolha, personalize e envie a sua encomenda pelo WhatsApp.</p></div><div class="grid" id="cards"></div></div></section>
+
+    <section id="entregas" class="alt"><div class="wrap"><div class="heading"><h2>Pagamentos e entregas</h2></div><div class="info-grid">
+      <div class="info-card"><h3>Pagamento</h3><p>M-Pesa (transferência) ou numerário. Os dados de pagamento por M-Pesa são enviados após a confirmação.</p></div>
+      <div class="info-card"><h3>Entregas</h3><p>O custo da entrega é adicional e varia conforme a localização. Será comunicado antes da confirmação.</p></div>
+      <div class="info-card"><h3>Contacto</h3><p>WhatsApp: +258 84 444 4044</p><p style="margin-top:12px"><a class="btn wa small" id="contact" target="_blank" rel="noopener">Abrir conversa</a></p></div>
+    </div></div></section>
+
+    <section id="encomenda"><div class="wrap"><div class="heading"><h2>Fazer encomenda</h2><p>Preencha os dados e envie a mensagem organizada ao WhatsApp da MIMOO.</p></div>
+      <form id="order">
+        <label>Nome do cliente<input name="nome" required autocomplete="name"></label>
+        <label>Telefone<input name="tel" type="tel" required autocomplete="tel" placeholder="84 000 0000"></label>
+        <label>Produto<select name="produto" id="produto"></select></label>
+        <label>Quantidade / tamanho<select name="tamanho" id="tamanho"></select></label>
+        <label>N.º de embalagens<input name="n" id="n" type="number" min="1" value="1" required></label>
+        <label>Sabor ou recheio<select name="recheio" id="recheio"></select></label>
+        <div class="full" id="adwrap"><label>Adicionais</label><div class="checkboxes" id="adds"></div></div>
+        <div class="full total" id="total"></div>
+        <label>Data pretendida<input name="data" id="data" type="date" required></label>
+        <label>Entrega ou levantamento<select name="entrega"><option>Levantamento</option><option>Entrega (custo adicional)</option></select></label>
+        <label>Bairro ou localização<input name="local" placeholder="Ex.: Polana, Sommerschield"></label>
+        <label>Pagamento<select name="pagamento"><option>M-Pesa (transferência)</option><option>Numerário</option></select></label>
+        <label class="full">Observações<textarea name="obs" rows="3" placeholder="Alergias, cores, mensagem especial…"></textarea></label>
+        <div class="full"><button class="btn wa" type="submit">Enviar encomenda pelo WhatsApp</button></div>
+      </form>
+    </div></section>
+  </main>
+  <footer><b>Mimoo</b><p>Um mimo a cada mordida · WhatsApp +258 84 444 4044</p></footer>
+  <a class="btn wa fab" id="fab" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+  const WA="258844444044";
+  const photos={
+    donuts:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85",
+    pao:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+    folhado:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85",
+    rosq:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85"
+  };
+  const products=[
+    {id:"donuts",name:"Donuts",photo:"donuts",desc:"Donuts fofinhos cobertos com chocolate, granulado ou fios de chocolate branco.",sizes:[["6 unidades",200],["12 unidades",350]],fillings:["Sem recheio","Recheio sob consulta"],extras:[["KitKat",100],["Smarties",100],["Kinder Bueno",180]],tags:["KitKat +100 MT","Smarties +100 MT","Kinder Bueno +180 MT"]},
+    {id:"donuts-canela",name:"Donuts de açúcar e canela",photo:"donuts",desc:"O clássico com açúcar e um toque de canela.",sizes:[["6 unidades",150],["12 unidades",250]],fillings:["Sem recheio","Recheio sob consulta"],extras:[],tags:["Açúcar e canela"]},
+    {id:"donuts-caramelo",name:"Donuts com cobertura de caramelo",photo:"donuts",desc:"Donuts macios com uma cobertura brilhante de caramelo.",sizes:[["6 unidades",200],["12 unidades",350]],fillings:["Sem recheio","Recheio sob consulta"],extras:[],tags:["Cobertura de caramelo"]},
+    {id:"donuts-recheados",name:"Donuts recheados",photo:"donuts",desc:"Donuts recheados à escolha, feitos por encomenda.",sizes:[["1 unidade",80],["6 unidades",480],["12 unidades",960]],fillings:["Nutella","Brigadeiro de chocolate","Brigadeiro de leite","Brigadeiro de café"],extras:[],tags:["Nutella","Brigadeiro"]},
+    {id:"eventos",name:"Donuts para eventos",photo:"donuts",desc:"Aniversários, casamentos, noivados, Natal e outras ocasiões.",sizes:[["Orçamento personalizado",0]],fillings:["A combinar","Nutella","Brigadeiro de chocolate","Brigadeiro de leite","Brigadeiro de café"],extras:[],consult:true,tags:["Aniversários","Casamentos","Noivados","Natal"]},
+    {id:"paezinhos",name:"Pãezinhos recheados",photo:"pao",desc:"Pãezinhos macios, acabadinhos de sair do forno.",sizes:[["6 unidades",200],["12 unidades",380]],fillings:["Frango e queijo","Frango","Carne e queijo","Carne"],extras:[],tags:["Frango","Carne","Queijo"]},
+    {id:"folhados",name:"Folhados recheados",photo:"folhado",desc:"Massa folhada estaladiça, dourada e com sésamo.",sizes:[["6 unidades",200],["12 unidades",380]],fillings:["Frango e queijo","Frango","Carne e queijo","Carne"],extras:[],tags:["Frango","Carne","Queijo"]},
+    {id:"rosquinhas",name:"Rosquinhas de coco",photo:"rosq",desc:"Tranças doces e macias polvilhadas com coco ralado.",sizes:[["6 unidades",150],["12 unidades",300]],fillings:["Tradicional (coco)"],extras:[],tags:["Coco"]},
+    {id:"outros",name:"Outros — sob consulta",desc:"Conte-nos a sua ideia e faremos um orçamento.",sizes:[["A combinar",0]],fillings:["A combinar"],extras:[],consult:true,tags:["Sob consulta"]}
+  ];
+  const mt=v=>v.toLocaleString("pt-MZ")+" MT";
+  const wa=(text="")=>`https://wa.me/${WA}${text?"?text="+encodeURIComponent(text):""}`;
+  document.getElementById("contact").href=wa("Olá MIMOO! Gostava de pedir informações.");
+  document.getElementById("fab").href=wa("Olá MIMOO! Gostava de fazer uma encomenda.");
+  document.getElementById("cards").innerHTML=products.filter(p=>p.id!="outros").map(p=>`
+    <article class="card">
+      ${p.photo?`<img src="${photos[p.photo]}" alt="${p.name}" loading="lazy">`:`<div style="height:150px;background:var(--cream);display:grid;place-items:center;font-family:'Dancing Script';font-size:28px">Sob consulta</div>`}
+      <div class="card-body"><h3>${p.name}</h3><p>${p.desc}</p>
+      <ul class="prices">${p.sizes.map(s=>`<li><span>${s[0]}</span><b>${s[1]?mt(s[1]):"Sob consulta"}</b></li>`).join("")}</ul>
+      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="actions"><a class="btn small" href="#encomenda" data-p="${p.id}">Encomendar</a><a class="btn wa small" target="_blank" rel="noopener" href="${wa("Olá MIMOO! Gostava de saber mais sobre: "+p.name)}">Consultar</a></div>
+      </div>
+    </article>`).join("");
+  const produto=document.getElementById("produto"),tamanho=document.getElementById("tamanho"),recheio=document.getElementById("recheio"),n=document.getElementById("n");
+  produto.innerHTML=products.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+  function current(){return products.find(p=>p.id===produto.value)}
+  function update(){
+    const p=current();
+    tamanho.innerHTML=p.sizes.map((s,i)=>`<option value="${i}">${s[1]?s[0]+" — "+mt(s[1]):s[0]}</option>`).join("");
+    recheio.innerHTML=p.fillings.map(r=>`<option>${r}</option>`).join("");
+    document.getElementById("adwrap").style.display=p.extras.length?"":"none";
+    document.getElementById("adds").innerHTML=p.extras.map(a=>`<label><input type="checkbox" value="${a[0]} (+${a[1]} MT)"> ${a[0]} · ${a[1]} MT</label>`).join("");
+    total();
+  }
+  function total(){
+    const p=current(),s=p.sizes[Number(tamanho.value||0)],qty=Math.max(1,Number(n.value||1));
+    document.getElementById("total").textContent=(p.consulta||!s[1])?"Preço: a combinar. Indique os detalhes nas observações.":`Total dos produtos: ${mt(s[1]*qty)} (adicionais e entrega não incluídos)`;
+  }
+  produto.onchange=update;tamanho.onchange=total;n.oninput=total;
+  document.querySelectorAll("[data-p]").forEach(a=>a.onclick=()=>{produto.value=a.dataset.p;update();});
+  document.getElementById("data").min=new Date().toISOString().slice(0,10);
+  update();
+  document.getElementById("order").onsubmit=e=>{
+    e.preventDefault();
+    const f=new FormData(e.currentTarget),p=current(),s=p.sizes[Number(f.get("tamanho"))],qty=Math.max(1,Number(f.get("n")||1));
+    const add=[...document.querySelectorAll("#adds input:checked")].map(x=>x.value).join(", ")||"Nenhum";
+    const message=`*Nova encomenda MIMOO* 🌸
+
+*Nome:* ${f.get("nome")}
+*Telefone:* ${f.get("tel")}
+*Produto:* ${p.name}
+*Quantidade:* ${p.consulta?qty+" — a combinar":qty+" × "+s[0]}
+*Sabor/recheio:* ${f.get("recheio")}
+*Adicionais:* ${p.extras.length?add:"Não aplicável"}
+*Data:* ${String(f.get("data")).split("-").reverse().join("/")}
+*Entrega:* ${f.get("entrega")}
+*Localização:* ${f.get("local")||"-"}
+*Pagamento:* ${f.get("pagamento")}
+*Observações:* ${f.get("obs")||"-"}`;
+    window.open(wa(message),"_blank");
+  };
+  </script>
+</body>
+</html>
